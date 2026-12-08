@@ -1,0 +1,85 @@
+{
+  "id": "root",
+  "title": "herdradar classic",
+  "type": "row",
+  "background": "canvas",
+  "divider": { "width": 1, "color": "border" },
+  "children": [
+    {
+      "id": "side",
+      "type": "column",
+      "size": { "px": 220 },
+      "min": 140,
+      "max": 400,
+      "background": "chrome",
+      "children": [
+        {
+          "id": "spaces",
+          "type": "block",
+          "content": { "mod": "spaces" }
+        },
+        {
+          "id": "side-foot",
+          "type": "block",
+          "size": { "px": 72 },
+          "content": { "mod": "workspace-chrome", "props": { "footer": true } }
+        }
+      ]
+    },
+    {
+      "id": "work",
+      "type": "column",
+      "children": [
+        {
+          "id": "tabs",
+          "type": "block",
+          "size": { "px": 30 },
+          "window_drag": true,
+          "content": { "mod": "tabs" }
+        },
+        {
+          "id": "work-body",
+          "type": "row",
+          "divider": { "width": 1, "color": "border" },
+          "children": [
+            {
+              "id": "main",
+              "type": "block",
+              "content": { "tab": "active" }
+            },
+            {
+              "id": "panel",
+              "type": "column",
+              "hidden": true,
+              "size": { "px": 368 },
+              "min": 280,
+              "max": 900,
+              "background": "background",
+              "padding": [1, 0],
+              "children": [
+                {
+                  "id": "panel-body",
+                  "type": "stack",
+                  "active": "files",
+                  "children": [
+                    { "id": "files", "type": "block", "content": { "mod": "files", "props": { "bare": true } } },
+                    { "id": "changes", "type": "block", "content": { "mod": "changes", "props": { "bare": true } } }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "herdradar",
+      "type": "block",
+      "size": { "px": 360 },
+      "min": 240,
+      "max": 640,
+      "background": "chrome",
+      "content": { "mod": "herdradar", "props": { "folded": true, "terminals": true, "newSpace": true } }
+    }
+  ]
+}

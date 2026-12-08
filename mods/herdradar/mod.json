@@ -1,0 +1,7 @@
+{
+  "place": "none",
+  "title": "herdradar",
+  "palette": [
+    { "title": "herdradar: open in a tab", "command": "herdradar.tab", "words": "agents radar timeline" }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "id": "root",
+  "title": "herdradar compact",
+  "type": "row",
+  "background": "canvas",
+  "divider": { "width": 1, "color": "border" },
+  "children": [
+    {
+      "id": "left",
+      "type": "column",
+      "size": { "px": 320 },
+      "min": 240,
+      "max": 640,
+      "background": "chrome",
+      "children": [
+        {
+          "id": "side-top",
+          "type": "column",
+          "size": { "weight": 1 },
+          "divider": { "width": 1, "color": "border", "hover": "accent" },
+          "children": [
+            {
+              "id": "status",
+              "type": "block",
+              "size": { "px": 106 },
+              "min": 106,
+              "background": "chrome",
+              "window_drag": true,
+              "content": { "mod": "herdradar", "props": { "view": "status", "block": "status" } }
+            },
+            {
+              "id": "timeline",
+              "type": "block",
+              "size": { "weight": 1 },
+              "min": 150,
+              "background": "chrome",
+              "content": { "mod": "herdradar", "props": { "view": "timeline", "folded": true, "terminals": true, "newSpace": true, "tab": false } }
+            }
+          ]
+        },
+        {
+          "id": "side-foot",
+          "type": "block",
+          "size": { "px": 72 },
+          "content": { "mod": "workspace-chrome", "props": { "footer": true } }
+        }
+      ]
+    },
+    {
+      "id": "work",
+      "type": "column",
+      "children": [
+        {
+          "id": "tabs",
+          "type": "block",
+          "size": { "px": 30 },
+          "window_drag": true,
+          "content": { "mod": "tabs" }
+        },
+        {
+          "id": "work-body",
+          "type": "row",
+          "divider": { "width": 1, "color": "border" },
+          "children": [
+            {
+              "id": "main",
+              "type": "block",
+              "content": { "tab": "active" }
+            },
+            {
+              "id": "panel",
+              "type": "column",
+              "hidden": true,
+              "size": { "px": 368 },
+              "min": 280,
+              "max": 900,
+              "background": "background",
+              "padding": [1, 0],
+              "children": [
+                {
+                  "id": "panel-body",
+                  "type": "stack",
+                  "active": "files",
+                  "children": [
+                    { "id": "files", "type": "block", "content": { "mod": "files", "props": { "bare": true } } },
+                    { "id": "changes", "type": "block", "content": { "mod": "changes", "props": { "bare": true } } }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
